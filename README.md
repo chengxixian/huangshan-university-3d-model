@@ -4,13 +4,11 @@
 
 ## 在线体验
 
-本仓库根目录的 HTML 是一个**完全自包含**的单文件应用（Three.js 运行时已内联打包，无外部 CDN 依赖），双击即可离线运行。
+已通过 GitHub Pages 部署，点开即可在浏览器中漫游：
 
-开启 GitHub Pages 后可通过以下地址访问：
+**<https://chengxixian.github.io/huangshan-university-3d-model/>**
 
-```
-https://chengxixian.github.io/huangshan-university-3d-model/
-```
+本仓库根目录的 HTML 是一个**完全自包含**的单文件应用（Three.js 运行时已内联打包，无外部 CDN 依赖），也可以下载后双击离线运行。
 
 ## 文件说明
 
