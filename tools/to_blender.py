@@ -17,6 +17,7 @@ scene.world = bpy.data.worlds.new("阴天")
 scene.world.color = (.55, .63, .74)
 scene.render.engine = 'CYCLES'
 scene.cycles.samples = 12
+scene.cycles.transparent_max_bounces = 8
 scene.render.resolution_x, scene.render.resolution_y = 1440, 960
 collections = {}
 images = []
@@ -68,6 +69,14 @@ def material(index, tinted):
     inputs['Emission Color'].default_value = (*row['emission'], 1)
     inputs['Emission Strength'].default_value = 1
     inputs['Alpha'].default_value = alpha
+    if row['transparent'] and row['texture'] is None and row['rough'] <= 0.35:
+        inputs['Roughness'].default_value = min(row['rough'], 0.08)
+        if 'IOR' in inputs:
+            inputs['IOR'].default_value = 1.52
+        if 'Coat Weight' in inputs:
+            inputs['Coat Weight'].default_value = 0.55
+        if 'Coat Roughness' in inputs:
+            inputs['Coat Roughness'].default_value = 0.06
     factors = []
     if row['texture'] is not None:
         tex = nodes.new('ShaderNodeTexImage')

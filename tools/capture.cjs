@@ -4,7 +4,10 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const {chromium} = require('playwright');
+const {chromium} = (() => {
+  try { return require('playwright'); }
+  catch { return require('D:/dsh work region/node_modules/playwright-core'); }
+})();
 
 async function collect(){
   const {scene, campus, views, ground} = window.captureCampus;

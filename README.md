@@ -2,15 +2,18 @@
 
 用 Three.js 搭建的黄山学院率水校区三维场景。双击 `index.html` 即可离线打开，推荐使用支持 WebGL 2 的新版 Edge 或 Chrome。
 
-## 活动中心与二食堂
+## 活动中心、胡适路与二食堂
 
-地点菜单新增「活动中心与二食堂 · 实拍复核」9 个视角。从北侧快递服务中心可查看挑空、下沉分拣区和过廊。切到林园、花灯石阶或二食堂侧门可检查两栋弧形建筑之间的通道。南端宽阶通往美食广场，东侧台阶和扶梯接入二层露台。
+地点菜单包含「活动中心与二食堂 · 实拍复核」（13 个视角）及「胡适路 · 两侧地势与沿街建筑」（14 个视角），全校共 76 个摄影参考视角。本次基于 12 月 16 日夜间最新实拍与测区轨迹完成收尾精修：
 
-本次以 12 月 16 日现场照片和北侧补图为依据。原图中存在重复定位，缺少可用海拔。模型沿用校区坐标系，以共视地物、台阶数量和建筑开间估算局部尺寸与标高，仅供可视化参考。
+- **全校房屋透明玻璃材质**：WebGL 版（合批后开启 `transparent`/`depthWrite: false` 与菲涅尔边缘反射）与 Blender Cycles 版（含 IOR 1.52 与清漆反光）统一采用可透视玻璃，并对文化生活超市二楼菱形窗等部位补全内凹暗景房间，窗框与墙体保持不透明。
+- **胡适路西坡道与宿舍区下坡**：打通活动中心与网球场之间的西向连续下坡道（x=73..164.3 渐变衔接至球场标高），补全胡适路西侧加宽非机动停放带、20+ 辆两轮车、砖砌低挡墙、顺坡绿篱与乔木，以及坡中 22 级通往宿舍东侧的下行石阶。
+- **大学生文化生活超市与活动中心前坪**：超市前坪与胡适路齐平，清理悬浮旧窗框并补齐沿街白标线、停放车辆、暖光竖向菜单灯箱与路侧树池；活动中心前设连续石板前坪与分段车位。
+- **连续东南路网与二食堂南端**：由 `tools/southeast_roads.py` 生成一体三角网路面，消除接缝高差与错位穿模；二食堂南侧设宽石阶、白色弧顶扶梯及等宽二层露台。
 
-[下载 Blender 全校场景](https://github.com/chengxixian/huangshan-university-3d-model/releases/download/campus-20261216/HSU-Campus-1216.blend) · 已用 Blender 5.2.2 验证，贴图内嵌，按场景分组。可从「实景机位」集合选择相机。网页动态天气、漫游交互和自定义着色器保留在 Three.js 版。
+[下载 Blender 全校场景](https://github.com/chengxixian/huangshan-university-3d-model/releases/download/campus-20261216-r2/HSU-Campus-1216.blend)（4,974 个网格、153 张内嵌贴图、76 台「实景机位」相机）及 [下载单文件 HTML 离线版](https://github.com/chengxixian/huangshan-university-3d-model/releases/download/campus-20261216-r2/index.html)。已用 Blender 5.2.2 LTS 及 Chromium WebGL 验证通过；天气交互与自定义着色器保留在 Three.js 网页版。
 
-要重新转换，在仓库根目录运行以下命令。需要 Node.js、Playwright 及其 Chromium 浏览器，也可用 CHROME 环境变量指定 Chromium 可执行文件。第二条命令使用 Blender 自带的 Python 和 NumPy。
+要重新生成与转换，先确认已更新 `index.html`（或运行 `_hsu_photo/pass2/edit17.py`），再在仓库根目录执行以下命令。需要 Node.js（及 `playwright` / `playwright-core`）、Chrome/Chromium，第二条命令使用 Blender 自带的 Python 和 NumPy：
 
 ```sh
 node tools/capture.cjs campus.hsu
