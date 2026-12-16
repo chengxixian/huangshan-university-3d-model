@@ -2,6 +2,21 @@
 
 用 Three.js 搭建的黄山学院率水校区三维场景。双击 `index.html` 即可离线打开，推荐使用支持 WebGL 2 的新版 Edge 或 Chrome。
 
+## 活动中心与二食堂
+
+地点菜单新增「活动中心与二食堂 · 实拍复核」9 个视角。从北侧快递服务中心可查看挑空、下沉分拣区和过廊。切到林园、花灯石阶或二食堂侧门可检查两栋弧形建筑之间的通道。南端宽阶通往美食广场，东侧台阶和扶梯接入二层露台。
+
+本次以 12 月 16 日现场照片和北侧补图为依据。原图中存在重复定位，缺少可用海拔。模型沿用校区坐标系，以共视地物、台阶数量和建筑开间估算局部尺寸与标高，仅供可视化参考。
+
+[下载 Blender 全校场景](https://github.com/chengxixian/huangshan-university-3d-model/releases/download/campus-20261216/HSU-Campus-1216.blend) · 已用 Blender 5.2.2 验证，贴图内嵌，按场景分组。可从「实景机位」集合选择相机。网页动态天气、漫游交互和自定义着色器保留在 Three.js 版。
+
+要重新转换，在仓库根目录运行以下命令。需要 Node.js、Playwright 及其 Chromium 浏览器，也可用 CHROME 环境变量指定 Chromium 可执行文件。第二条命令使用 Blender 自带的 Python 和 NumPy。
+
+```sh
+node tools/capture.cjs campus.hsu
+blender -b --factory-startup --python-exit-code 1 -P tools/to_blender.py -- campus.hsu campus.blend
+```
+
 ## 实景与高差
 
 从右下角地点菜单选择视角。默认从体育学院入口开始，天气为阴天。
