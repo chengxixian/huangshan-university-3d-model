@@ -2,6 +2,8 @@
 
 用 Three.js 搭建的黄山学院率水校区三维场景。双击 `index.html` 即可离线打开，推荐使用支持 WebGL 2 的新版 Edge 或 Chrome。
 
+**在线体验（GitHub Pages）：<https://chengxixian.github.io/huangshan-university-3d-model/>**
+
 ## 活动中心、胡适路与二食堂
 
 地点菜单包含「活动中心与二食堂 · 实拍复核」（13 个视角）及「胡适路 · 两侧地势与沿街建筑」（14 个视角），全校共 76 个摄影参考视角。本次基于 12 月 16 日夜间最新实拍与测区轨迹完成收尾精修：
@@ -59,7 +61,8 @@ python tools/fit_road_grades.py "测区_1211_0110_1.csv" --check index.html
 
 ## 在线体验
 
-[GitHub Pages](https://chengxixian.github.io/huangshan-university-3d-model/) 展示已发布的版本。本地修改需另行部署才会在该地址生效。
+- GitHub Pages 在线访问：<https://chengxixian.github.io/huangshan-university-3d-model/>
+- 页面已同步至最新 `main` 分支版本；本地修改需推送至 `main` 并等待 GitHub Pages 构建完成后生效。
 
 根目录的 `index.html` 是一个**完全自包含**的单文件应用（Three.js 运行时已内联打包，无外部 CDN 依赖），也可以下载后双击离线运行。
 
