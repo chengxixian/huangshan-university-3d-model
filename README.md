@@ -1,8 +1,27 @@
-# 黄山学院 3D 模型 · 率水校区实景校正版
+# 黄山学院3d复刻计划
 
-用 Three.js 搭建的黄山学院率水校区三维场景。双击 `index.html` 即可离线打开，推荐使用支持 WebGL 2 的新版 Edge 或 Chrome。
+我们想用 Three.js 把黄山学院率水校区一点点搬进浏览器。熟悉校园的你，可能一眼就能认出哪段路坡度不对、哪栋楼少了一个入口。欢迎把这些细节告诉我们，也欢迎直接动手改模型。
 
-**在线体验（GitHub Pages）：<https://chengxixian.github.io/huangshan-university-3d-model/>**
+**[在线漫游](https://chengxixian.github.io/huangshan-university-3d-model/)** · [下载单文件 HTML](https://github.com/chengxixian/huangshan-university-3d-model/releases/download/campus-20261216-r2/index.html) · [提交资料或反馈](https://github.com/chengxixian/huangshan-university-3d-model/issues/new)
+
+## 参与贡献
+
+**有一张照片、一次测量或一处纠错就可以参与。** 在 [Issues](https://github.com/chengxixian/huangshan-university-3d-model/issues) 搜一下地点，找到相关讨论直接补充，也可以新建一条。标题写清地点和问题，例如「胡适路西转到网球场的下坡」。
+
+| 你能提供什么 | 请尽量带上 |
+| --- | --- |
+| 地形、道路和高差 | 起终点、行进方向、距离、单位、测量方法和误差范围。可以附 CSV、路线草图或测量截图 |
+| 建筑和周边照片 | 建筑名称、拍摄日期、站位和镜头朝向。远景能定位，近景便于还原入口、窗格、台阶和屋檐 |
+| 模型纠错 | 网页里的地点名称、当前视角截图和现场差异。圈出需要改的部分会更容易复现 |
+
+请注明资料来源和允许使用的范围。请只上传有权公开分享的内容，发布前遮挡人脸、车牌等信息，检查定位元数据并裁去无关的个人行程。
+
+### 直接修改模型并申请合并
+
+1. [Fork 仓库](https://github.com/chengxixian/huangshan-university-3d-model/fork)，从最新的 `main` 创建分支，例如 `fix/hushi-road-slope`。
+2. 在 `index.html` 里按建筑名或地点名搜索，修改对应的 Three.js 场景代码。东南路网可修改 `tools/southeast_roads.py`，安装 Shapely 2.1+ 后在仓库根目录运行 `python tools/southeast_roads.py` 更新网页。
+3. 用浏览器打开 `index.html`，从地面和俯视两个角度检查修改处与周边的衔接。保存同一视角的前后截图，避免整页自动格式化。
+4. 提交修改并推送到自己的分支，向本仓库的 `main` 发起 [Pull Request](https://github.com/chengxixian/huangshan-university-3d-model/compare)。写清修改地点、依据、仍属估算的尺寸、测试结果和关联的 Issue，附上对比截图，方便大家复核、讨论和合并。
 
 ## 活动中心、胡适路与二食堂
 
@@ -13,9 +32,9 @@
 - **大学生文化生活超市与活动中心前坪**：超市前坪与胡适路齐平，清理悬浮旧窗框并补齐沿街白标线、停放车辆、暖光竖向菜单灯箱与路侧树池；活动中心前设连续石板前坪与分段车位。
 - **连续东南路网与二食堂南端**：由 `tools/southeast_roads.py` 生成一体三角网路面，消除接缝高差与错位穿模；二食堂南侧设宽石阶、白色弧顶扶梯及等宽二层露台。
 
-[下载 Blender 全校场景](https://github.com/chengxixian/huangshan-university-3d-model/releases/download/campus-20261216-r2/HSU-Campus-1216.blend)（4,974 个网格、153 张内嵌贴图、76 台「实景机位」相机）及 [下载单文件 HTML 离线版](https://github.com/chengxixian/huangshan-university-3d-model/releases/download/campus-20261216-r2/index.html)。已用 Blender 5.2.2 LTS 及 Chromium WebGL 验证通过；天气交互与自定义着色器保留在 Three.js 网页版。
+### 从网页导出场景
 
-要重新生成与转换，先确认已更新 `index.html`（或运行 `_hsu_photo/pass2/edit17.py`），再在仓库根目录执行以下命令。需要 Node.js（及 `playwright` / `playwright-core`）、Chrome/Chromium，第二条命令使用 Blender 自带的 Python 和 NumPy：
+在仓库根目录执行以下命令。需要 Node.js、Playwright 或 playwright-core、Chrome 或 Chromium，以及 Blender。天气交互与自定义着色器由网页版提供。
 
 ```sh
 node tools/capture.cjs campus.hsu
@@ -97,4 +116,6 @@ python -m http.server 8080
 
 ## 许可
 
-仅用于黄山学院校园三维可视化展示与学习交流。校园三维数据、名称与标识归黄山学院所有，转载或商用请联系作者。
+本仓库中作者有权授权的原创代码及 `index.html` 内的原创 Three.js 模型按 [MIT 许可证](LICENSE) 开源。欢迎使用、修改和再发布，请保留版权和许可声明。提交代码或模型改动时，请确认你有权按相同许可贡献这些内容。
+
+内嵌的 [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) 遵循其 MIT 许可。参考照片、全景、地图、第三方测绘数据、校名和校徽等权利归各自权利人，使用时请遵循各自的授权条件。
